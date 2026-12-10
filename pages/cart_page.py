@@ -25,6 +25,7 @@ class CartPage(Base):
     delete_game = "//button[@class='mh-cart-product__btn fnt-medium-14']"
     restore_game = ".mh-cart-order.is-removed .mh-removed-overlay button"
     restored_game_title = "//div[contains(@class, 'mh-cart-order') and not(contains(@class, 'is-removed'))]//a[@class='mh-cart-order__title _productTitle_e8ouv_165']"
+    no_reg_checkout_button = "//*[@id='__nuxt']/div/div/div[2]/div[2]/div/div[5]/div[2]/button"
 
     # Getters
 
@@ -73,6 +74,11 @@ class CartPage(Base):
             EC.visibility_of_element_located((By.XPATH, self.restored_game_title))
         ).text
 
+    def get_no_reg_checkout_button(self):
+        return WebDriverWait(self.driver, 30).until(
+            EC.element_to_be_clickable((By.XPATH, self.no_reg_checkout_button))
+        )
+
     # Actions
 
     def click_cart_button(self):
@@ -98,7 +104,14 @@ class CartPage(Base):
 
         print("Click Restore Game")
 
+    def click_no_reg_checkout_button(self):
+        self.get_no_reg_checkout_button().click()
+        print("Click No Registration Checkout Button")
+
     # Methods
 
     def open_cart(self):
         self.click_cart_button()
+
+    def go_to_checkout(self):
+        self.click_no_reg_checkout_button()

@@ -53,3 +53,5 @@ def test_buy_game(driver):
 
     assert restored_game_title == game_title
     print("Game Restored")
+
+    cart.go_to_checkout()
