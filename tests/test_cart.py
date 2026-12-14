@@ -4,7 +4,7 @@ from pages.game_page import GamePage
 import time
 
 
-def test_buy_game(driver):
+def test_cart(driver):
     catalog = CatalogPage(driver)
     catalog.select_game()
 

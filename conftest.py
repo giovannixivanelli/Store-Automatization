@@ -28,4 +28,4 @@ def driver():
 
     yield driver
 
-    # driver.quit()
+    driver.quit()

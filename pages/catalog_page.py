@@ -1,3 +1,4 @@
+
 from selenium.webdriver import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
@@ -14,6 +15,7 @@ class CatalogPage(Base):
     def __init__(self, driver):
         super().__init__(driver)
         self.actions = ActionChains(self.driver)
+        self.wait = WebDriverWait(self.driver, 30)
 
     def open_main_page(self):
         print("Open Hobby Games")
@@ -36,48 +38,54 @@ class CatalogPage(Base):
     # Getters
 
     def get_accept_cookies(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.element_to_be_clickable((By.XPATH, self.accept_cookies)))
+        return self.wait.until(
+            EC.element_to_be_clickable((By.XPATH, self.accept_cookies))
+        )
 
     def get_catalog_button(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.element_to_be_clickable((By.XPATH, self.catalog_button)))
+        return self.wait.until(
+            EC.element_to_be_clickable((By.XPATH, self.catalog_button))
+        )
 
     def get_table_games_category(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.element_to_be_clickable((By.XPATH, self.table_games_category)))
+        return self.wait.until(
+            EC.element_to_be_clickable((By.XPATH, self.table_games_category))
+        )
 
     def get_family_games(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.element_to_be_clickable((By.XPATH, self.family_games)))
+        return self.wait.until(
+            EC.element_to_be_clickable((By.XPATH, self.family_games))
+        )
 
     def get_input_max_price(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.visibility_of_element_located((By.XPATH, self.input_max_price)))
-
-    def get_pop_mechanic_close(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.visibility_of_element_located((By.XPATH, self.pop_mechanic_close)))
+        return self.wait.until(
+            EC.visibility_of_element_located((By.XPATH, self.input_max_price))
+        )
 
     def get_product_loader(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.invisibility_of_element_located((By.XPATH, self.product_loader)))
+        return self.wait.until(
+            EC.invisibility_of_element_located((By.XPATH, self.product_loader))
+        )
 
     def get_selected_age(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.element_to_be_clickable((By.XPATH, self.selected_age)))
+        return self.wait.until(
+            EC.element_to_be_clickable((By.XPATH, self.selected_age))
+        )
 
     def get_players_range(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.visibility_of_element_located((By.XPATH, self.players_range)))
+        return self.wait.until(
+            EC.visibility_of_element_located((By.XPATH, self.players_range))
+        )
 
     def get_game_duration(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.visibility_of_element_located((By.XPATH, self.game_duration)))
+        return self.wait.until(
+            EC.element_to_be_clickable((By.XPATH, self.game_duration))
+        )
 
     def get_selected_game(self):
-        return WebDriverWait(self.driver, 30).until(
-            EC.visibility_of_element_located((By.XPATH, self.selected_game)))
+        return self.wait.until(
+            EC.element_to_be_clickable((By.XPATH, self.selected_game))
+        )
 
     # Actions
 
@@ -102,23 +110,34 @@ class CatalogPage(Base):
         self.get_input_max_price().send_keys(Keys.DELETE)
         self.get_input_max_price().send_keys("2000")
         print("Input Max Price to 2000")
+        self.get_product_loader()
 
-    def click_get_pop_mechanic_close(self):
-        self.get_pop_mechanic_close().click()
-        print("Close Pop Offer")
+    def close_pop_mechanic(self):
+        popup = self.driver.find_elements(By.XPATH, self.pop_mechanic_close)
+
+        if popup and popup[0].is_displayed():
+            popup[0].click()
+            print("Close Pop Offer")
 
     def click_selected_age(self):
         self.get_product_loader()
         self.get_selected_age().click()
         print("Selected Age")
+        self.get_product_loader()
 
     def click_players_range(self):
-        self.actions.click_and_hold(self.get_players_range()).move_by_offset(50, 0).release().perform()
+        self.get_product_loader()
+        self.actions.click_and_hold(
+            self.get_players_range()
+        ).move_by_offset(50, 0).release().perform()
         print("Selected Players Range")
+        self.get_product_loader()
 
     def click_game_duration(self):
+        self.get_product_loader()
         self.get_game_duration().click()
         print("Selected Game Duration")
+        self.get_product_loader()
 
     def page_up(self):
         self.driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_UP)
@@ -133,11 +152,11 @@ class CatalogPage(Base):
     def select_game(self):
         self.open_main_page()
         self.click_accept_cookies()
+        self.close_pop_mechanic()
         self.click_catalog_button()
         self.click_table_games_category()
         self.click_family_games()
         self.fill_input_max_price()
-        self.click_get_pop_mechanic_close()
         self.click_selected_age()
         self.click_players_range()
         self.click_game_duration()
