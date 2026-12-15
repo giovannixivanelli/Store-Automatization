@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.common.action_chains import ActionChains
 from base.base_class import Base
+from utilities.logger import Logger
 
 
 class CartPage(Base):
@@ -111,7 +112,11 @@ class CartPage(Base):
     # Methods
 
     def open_cart(self):
+        Logger.add_start_step(method='open_cart')
         self.click_cart_button()
+        Logger.add_end_step(url=self.get_current_url(), method='open_cart')
 
     def go_to_checkout(self):
+        Logger.add_start_step(method='go_to_checkout')
         self.click_no_reg_checkout_button()
+        Logger.add_end_step(url=self.get_current_url(), method='go_to_checkout')

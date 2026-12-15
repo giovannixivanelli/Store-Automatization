@@ -6,6 +6,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.common.action_chains import ActionChains
 
 from base.base_class import Base
+from utilities.logger import Logger
 
 
 class CatalogPage(Base):
@@ -144,12 +145,22 @@ class CatalogPage(Base):
         print("Press Page Up")
 
     def click_selected_game(self):
-        self.get_selected_game().click()
+        self.close_pop_mechanic()
+
+        game = self.get_selected_game()
+
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", game
+        )
+
+        game.click()
         print("Click Selected Game")
 
     # Methods
 
     def select_game(self):
+
+        Logger.add_start_step(method='select_game')
         self.open_main_page()
         self.click_accept_cookies()
         self.close_pop_mechanic()
@@ -162,3 +173,4 @@ class CatalogPage(Base):
         self.click_game_duration()
         self.page_up()
         self.click_selected_game()
+        Logger.add_end_step(url=self.get_current_url(),method='select_game')

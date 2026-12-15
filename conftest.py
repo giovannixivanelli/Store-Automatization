@@ -22,6 +22,7 @@ def driver():
     options = webdriver.ChromeOptions()
     options.add_experimental_option("detach", True)
     options.add_argument("--incognito")
+    options.add_argument("--headless=new")
     options.add_argument("--start-maximized")
 
     driver = webdriver.Chrome(options=options)

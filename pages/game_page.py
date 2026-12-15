@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 
 from base.base_class import Base
+from utilities.logger import Logger
 
 
 class GamePage(Base):
@@ -42,4 +43,6 @@ class GamePage(Base):
     # Methods
 
     def buy_game(self):
+        Logger.add_start_step(method='buy_game')
         self.click_buy_button()
+        Logger.add_end_step(url=self.get_current_url(), method='buy_game')

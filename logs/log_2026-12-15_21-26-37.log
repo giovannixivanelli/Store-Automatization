@@ -1,0 +1,101 @@
+
+-----
+Test: tests/test_cart.py::test_cart (call)
+Start time: 2026-12-15 21:26:39.770305
+Start name method: select_game
+
+End time: 2026-12-15 21:27:09.334590
+End name method: select_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_cart.py::test_cart (call)
+Start time: 2026-12-15 21:27:14.739304
+Start name method: buy_game
+
+End time: 2026-12-15 21:27:16.536825
+End name method: buy_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_cart.py::test_cart (call)
+Start time: 2026-12-15 21:27:16.537826
+Start name method: open_cart
+
+
+-----
+Test: tests/test_catalog.py::test_open_main_page (call)
+Start time: 2026-12-15 21:27:51.910448
+Start name method: select_game
+
+End time: 2026-12-15 21:28:25.281238
+End name method: select_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_contacts.py::test_contacts (call)
+Start time: 2026-12-15 21:28:30.752047
+Start name method: select_game
+
+End time: 2026-12-15 21:28:58.782264
+End name method: select_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_contacts.py::test_contacts (call)
+Start time: 2026-12-15 21:29:07.897442
+Start name method: buy_game
+
+End time: 2026-12-15 21:29:08.137768
+End name method: buy_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_contacts.py::test_contacts (call)
+Start time: 2026-12-15 21:29:08.137768
+Start name method: open_cart
+
+
+-----
+Test: tests/test_delivery.py::test_delivery (call)
+Start time: 2026-12-15 21:29:42.206205
+Start name method: select_game
+
+End time: 2026-12-15 21:30:13.193959
+End name method: select_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_delivery.py::test_delivery (call)
+Start time: 2026-12-15 21:30:22.457490
+Start name method: buy_game
+
+End time: 2026-12-15 21:30:23.192055
+End name method: buy_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_delivery.py::test_delivery (call)
+Start time: 2026-12-15 21:30:23.192055
+Start name method: open_cart
+
+
+-----
+Test: tests/test_game.py::test_buy_game (call)
+Start time: 2026-12-15 21:30:57.916283
+Start name method: select_game
+

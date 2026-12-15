@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 
 from base.base_class import Base
+from utilities.logger import Logger
 
 
 class DeliveryPage(Base):
@@ -68,8 +69,10 @@ class DeliveryPage(Base):
     # Methods
 
     def select_courier_delivery(self):
+        Logger.add_start_step(method='select_courier_delivery')
         self.click_courier_shipping()
         self.fill_delivery_address()
         self.click_choose_house()
         self.click_courier_shipping_method()
+        Logger.add_end_step(url=self.get_current_url(), method='select_courier_delivery')
 
