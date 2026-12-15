@@ -1,9 +1,12 @@
+import allure
+
 from pages.cart_page import CartPage
 from pages.catalog_page import CatalogPage
 from pages.game_page import GamePage
 import time
 
 
+@allure.description("test cart")
 def test_cart(driver):
     catalog = CatalogPage(driver)
     catalog.select_game()

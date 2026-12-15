@@ -1,0 +1,28 @@
+
+-----
+Test: tests/test_cart.py::test_cart (call)
+Start time: 2026-12-15 22:01:04.694698
+Start name method: select_game
+
+End time: 2026-12-15 22:01:35.390545
+End name method: select_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_cart.py::test_cart (call)
+Start time: 2026-12-15 22:01:45.100903
+Start name method: buy_game
+
+End time: 2026-12-15 22:01:45.480175
+End name method: buy_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_cart.py::test_cart (call)
+Start time: 2026-12-15 22:01:45.482180
+Start name method: open_cart
+

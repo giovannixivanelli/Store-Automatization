@@ -1,0 +1,22 @@
+
+-----
+Test: tests/test_game.py::test_buy_game (call)
+Start time: 2026-12-15 22:05:53.959338
+Start name method: select_game
+
+End time: 2026-12-15 22:06:21.643223
+End name method: select_game
+URL: None
+
+-----
+
+-----
+Test: tests/test_game.py::test_buy_game (call)
+Start time: 2026-12-15 22:06:21.645233
+Start name method: buy_game
+
+End time: 2026-12-15 22:06:30.684666
+End name method: buy_game
+URL: None
+
+-----
