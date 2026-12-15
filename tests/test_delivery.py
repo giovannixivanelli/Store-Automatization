@@ -3,8 +3,10 @@ from pages.catalog_page import CatalogPage
 from pages.delivery_page import DeliveryPage
 from pages.game_page import GamePage
 import time
+import allure
 
 
+@allure.description("Test Filling Delivery Information")
 def test_delivery(driver):
     catalog = CatalogPage(driver)
     catalog.select_game()

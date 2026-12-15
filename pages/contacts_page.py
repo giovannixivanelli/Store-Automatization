@@ -1,3 +1,4 @@
+import allure
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
@@ -116,16 +117,17 @@ class ContactsPage(Base):
     # Methods
 
     def select_contacts(self):
-        Logger.add_start_step(method='select_contacts')
-        self.click_next_step()
-        self.fill_input_first_name()
-        self.fill_input_last_name()
-        self.fill_input_patronymic_name()
-        self.fill_phone_number()
-        self.fill_email()
-        self.click_accept_offer()
-        self.click_accept_policy()
-        # self.click_captcha()
-        Logger.add_end_step(url=self.get_current_url(), method='select_contacts')
+        with allure.step("select contacts"):
+            Logger.add_start_step(method='select_contacts')
+            self.click_next_step()
+            self.fill_input_first_name()
+            self.fill_input_last_name()
+            self.fill_input_patronymic_name()
+            self.fill_phone_number()
+            self.fill_email()
+            self.click_accept_offer()
+            self.click_accept_policy()
+            # self.click_captcha()
+            Logger.add_end_step(url=self.get_current_url(), method='select_contacts')
 
 

@@ -1,3 +1,4 @@
+import allure
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
@@ -43,6 +44,7 @@ class GamePage(Base):
     # Methods
 
     def buy_game(self):
-        Logger.add_start_step(method='buy_game')
-        self.click_buy_button()
-        Logger.add_end_step(url=self.get_current_url(), method='buy_game')
+        with allure.step("buy game"):
+            Logger.add_start_step(method='buy_game')
+            self.click_buy_button()
+            Logger.add_end_step(url=self.get_current_url(), method='buy_game')

@@ -1,3 +1,4 @@
+import allure
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
@@ -112,11 +113,13 @@ class CartPage(Base):
     # Methods
 
     def open_cart(self):
-        Logger.add_start_step(method='open_cart')
-        self.click_cart_button()
-        Logger.add_end_step(url=self.get_current_url(), method='open_cart')
+        with allure.step("open cart"):
+            Logger.add_start_step(method='open_cart')
+            self.click_cart_button()
+            Logger.add_end_step(url=self.get_current_url(), method='open_cart')
 
     def go_to_checkout(self):
-        Logger.add_start_step(method='go_to_checkout')
-        self.click_no_reg_checkout_button()
-        Logger.add_end_step(url=self.get_current_url(), method='go_to_checkout')
+        with allure.step("go to checkout"):
+            Logger.add_start_step(method='go_to_checkout')
+            self.click_no_reg_checkout_button()
+            Logger.add_end_step(url=self.get_current_url(), method='go_to_checkout')

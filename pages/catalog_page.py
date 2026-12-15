@@ -7,7 +7,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 
 from base.base_class import Base
 from utilities.logger import Logger
-
+import allure
 
 class CatalogPage(Base):
 
@@ -159,18 +159,18 @@ class CatalogPage(Base):
     # Methods
 
     def select_game(self):
-
-        Logger.add_start_step(method='select_game')
-        self.open_main_page()
-        self.click_accept_cookies()
-        self.close_pop_mechanic()
-        self.click_catalog_button()
-        self.click_table_games_category()
-        self.click_family_games()
-        self.fill_input_max_price()
-        self.click_selected_age()
-        self.click_players_range()
-        self.click_game_duration()
-        self.page_up()
-        self.click_selected_game()
-        Logger.add_end_step(url=self.get_current_url(),method='select_game')
+        with allure.step("select game"):
+            Logger.add_start_step(method='select_game')
+            self.open_main_page()
+            self.click_accept_cookies()
+            self.close_pop_mechanic()
+            self.click_catalog_button()
+            self.click_table_games_category()
+            self.click_family_games()
+            self.fill_input_max_price()
+            self.click_selected_age()
+            self.click_players_range()
+            self.click_game_duration()
+            self.page_up()
+            self.click_selected_game()
+            Logger.add_end_step(url=self.get_current_url(),method='select_game')
